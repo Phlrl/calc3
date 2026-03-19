@@ -1,0 +1,28 @@
+﻿@page "/Tracker"
+
+<h1>Kalorien</h1>
+
+<input @bind="name" />
+<input type="number" @bind="kalorien" />
+<button @onclick="Setzen">Eintragen</button>
+
+<div>@anzeige</div>
+<button @onclick="Löschen">Löschen</button>
+
+@code {
+    string name = "";
+    int kalorien = 0;
+    string anzeige = "";
+
+    void Setzen()
+    {
+        anzeige = name + " - " + kalorien + " kcal";
+        name = "";
+        kalorien = 0;
+    }
+
+    void Löschen()
+    {
+        anzeige = "";
+    }
+}
