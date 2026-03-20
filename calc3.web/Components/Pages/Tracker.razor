@@ -1,0 +1,45 @@
+﻿@page "/tracker"
+
+<h1>Kalorien</h1>
+
+<input @bind="name" />
+<input type="number" @bind="kalorien" />
+<button @onclick="() => Setzen(name, kalorien)">Hinzufügen</button>
+
+<div>@anzeige</div>
+<button @onclick="Löschen">Löschen</button>
+
+<div>
+    <ul>
+        @foreach (var item in kalorienListe)
+        {
+            <li>@item.Name: @item.KalorienAnzahl Kalorien</li>
+        }
+    </ul>
+</div>
+
+@code {
+
+
+    class Kalorien
+    {
+        public string Name { get; set; }
+        public int KalorienAnzahl { get; set; }
+    }
+
+    private List<Kalorien> kalorienListe = new List<Kalorien>();
+
+    string name = "";
+    int kalorien = 0;
+    string anzeige = "";
+
+    void Setzen(string name, int kalorien)
+    {
+        kalorienListe.Add(new Kalorien { Name = name, KalorienAnzahl = kalorien });
+    }
+
+    void Löschen()
+    {
+        anzeige = "";
+    }
+}
