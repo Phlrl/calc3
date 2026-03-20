@@ -4,25 +4,42 @@
 
 <input @bind="name" />
 <input type="number" @bind="kalorien" />
-<button @onclick="Setzen">Eintragen</button>
+<button @onclick="() => hinzufuegen()">Eintragen</button>
 
-<div>@anzeige</div>
+
 <button @onclick="Löschen">Löschen</button>
 
+<ul>
+        @foreach (var essen in Essensliste)
+        {
+            <li>@essen.Name: @essen.Kalorien Kalorien</li>
+        }
+</ul>
+
 @code {
+
     string name = "";
     int kalorien = 0;
-    string anzeige = "";
 
-    void Setzen()
+    class Essen {
+        public string Name { get; set; } = "";
+        public int Kalorien { get; set; }= 0;
+    }
+
+    List<Essen> Essensliste = new List<Essen>();
+
+
+    void hinzufuegen()
     {
-        anzeige = name + " - " + kalorien + " kcal";
-        name = "";
-        kalorien = 0;
+        var essen = new Essen();
+        essen.Name = name;
+        essen.Kalorien = kalorien;
+        Essensliste.Add(essen);
     }
 
     void Löschen()
     {
-        anzeige = "";
+       
     }
 }
+
