@@ -18,28 +18,39 @@
 
 @code {
 
-    string name = "";
+    string name = ""; //variablen bennen
     int kalorien = 0;
 
-    class Essen {
-        public string Name { get; set; } = "";
+    class Essen {   //neue class erstellen
+        public string Name { get; set; } = "";    //public variablen (strings ind die klasse) einfügen get /set damit sie von außen zugänglich sind)
         public int Kalorien { get; set; }= 0;
     }
 
-    List<Essen> Essensliste = new List<Essen>();
+    List<Essen> Essensliste = new List<Essen>();  //neue list 
 
 
-    void hinzufuegen()
+    void hinzufuegen()  //neue methode für adding
     {
-        var essen = new Essen();
+        var essen = new Essen();   //variable für essen (name ,kalorien) und zur liste hinzufügen)
         essen.Name = name;
         essen.Kalorien = kalorien;
         Essensliste.Add(essen);
     }
 
-    void Löschen()
+    void Löschen()  //methode für löschen
     {
-       
+        Essensliste.Clear();    //cleart die liste 
+    }
+
+
+        void Addieren() //methode für addieren
+    {
+        int summe = 0;  //variable der summe wird auf 0 gesetzt
+        foreach (var essen in Essensliste)  
+        {
+            summe += essen.Kalorien;    //variable essen wird mit allen intigern zu einer summe addiert
+        }
+        Console.WriteLine($"Die Gesamtkalorien betragen: {summe}"); //response
     }
 }
 
